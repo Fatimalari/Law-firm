@@ -86,9 +86,44 @@
         <a href="#about" class="btn btn-dark reveal-on-scroll">Discover Our Firm <span class="dot"></span></a>
       </div>
     </section>
+
+    <section class="services" id="services">
+      <div class="services-head">
+        <h2 class="reveal-on-scroll">Counsel for every chapter of your business.</h2>
+        <p class="reveal-on-scroll">
+          Whether you're setting up, scaling or facing a difficult moment, we help you
+          weigh the risks and choose the right next step.
+        </p>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
   </main>
 
   <script>
+    const services = [
+      { area: 'Commercial Contracts', title: 'Contracts that protect the deal.',
+        text: 'We draft, review and negotiate the agreements your business runs on, so every party knows where they stand and risk is kept in check.',
+        cta: 'Explore Commercial Law' },
+      { area: 'Corporate Advisory', title: 'Build it right from day one.',
+        text: 'From incorporation and shareholder agreements to governance and fundraising, we help you make the big corporate calls with clarity.',
+        cta: 'Explore Corporate Law' },
+      { area: 'Employment Law', title: 'Fair terms make strong teams.',
+        text: 'Employment contracts, workplace policies and people issues, handled so your company stays compliant and your team stays treated fairly.',
+        cta: 'Explore Employment Law' },
+      { area: 'Dispute Resolution', title: 'A clear plan when things go wrong.',
+        text: 'We assess the dispute, set out your options and negotiate where we can, and we are ready to act in formal proceedings when we must.',
+        cta: 'Explore Dispute Resolution' }
+    ];
+    document.getElementById('cards').innerHTML = services.map((c, i) => `
+      <article class="card ${[1, 2].includes(i) ? 'card-light' : ''} reveal-on-scroll">
+        <div class="card-top"><span>${String(i + 1).padStart(2, '0')}</span><span>${c.area}</span></div>
+        <div class="card-body">
+          <h3>${c.title}</h3>
+          <p>${c.text}</p>
+          <a href="#contact" class="btn ${[1, 2].includes(i) ? 'btn-ink' : 'btn-dark'}">${c.cta} <span class="dot"></span></a>
+        </div>
+      </article>`).join('');
+
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: 0.15 });
