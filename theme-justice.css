@@ -1,5 +1,5 @@
 /* ==========================================================
-   "Justice" palette preview — active when <html class="justice">
+   Justice theme (site default, set on <html class="justice">)
    60% Justice Blue #1B3A5F · 30% Mahogany #7A3E3E · 10% Parchment #F0E7D5
    Type: Spectral (headings) · Pridi (secondary) · Fira Sans (body)
    ========================================================== */
@@ -155,7 +155,3 @@ html.justice .footer { background: var(--blue-deep); border-top-color: var(--lin
 html.justice .footer h4 { color: var(--muted); }
 html.justice .footer-bottom { color: var(--muted); }
 
-/* ---------- Theme switch ---------- */
-html.justice .theme-switch { background: rgba(20, 45, 74, 0.92); border-color: rgba(240, 231, 213, 0.2); }
-html.justice .theme-switch button { color: var(--muted); }
-html.justice .theme-switch button[aria-pressed="true"] { background: var(--parchment); color: var(--ink); }

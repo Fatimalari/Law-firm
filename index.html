@@ -1,31 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="justice">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ardent Law — Business Legal Counsel</title>
-  <meta name="claude:search" content="Homepage hero for a business law firm website. A black, minimal layout with an oversized all-caps headline, pill-shaped consultation buttons, practice-area tags and a black-and-white Lady Justice photo. Similar to a modern agency or law firm landing page." />
+  <meta name="claude:search" content="Homepage hero for a business law firm website. A deep navy layout with large serif headlines, mahogany and parchment cards, pill-shaped consultation buttons and a sepia Lady Justice photo. Similar to a modern agency or law firm landing page." />
   <meta name="description" content="Clear, practical legal counsel for growing businesses: commercial law, corporate advisory, employment and dispute resolution." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Pridi:wght@500&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="theme-warm.css" />
   <link rel="stylesheet" href="theme-justice.css" />
-  <script>
-    window.loadThemeFonts = t => {
-      if (t !== 'justice' || document.getElementById('justice-fonts')) return;
-      const l = document.createElement('link');
-      l.id = 'justice-fonts';
-      l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Pridi:wght@500&family=Fira+Sans:wght@400;500;600&display=swap';
-      document.head.appendChild(l);
-    };
-    {
-      const t = new URLSearchParams(location.search).get('theme');
-      if (t === 'warm' || t === 'justice') { document.documentElement.classList.add(t); loadThemeFonts(t); }
-    }
-  </script>
 </head>
 <body>
   <header class="nav">
@@ -216,32 +201,7 @@
     </div>
   </footer>
 
-  <div class="theme-switch" role="group" aria-label="Colour preview">
-    <button type="button" data-theme="original">Original</button>
-    <button type="button" data-theme="warm">Warm</button>
-    <button type="button" data-theme="justice">Justice</button>
-  </div>
-
   <script>
-    const root = document.documentElement;
-    const themeBtns = document.querySelectorAll('.theme-switch button');
-    const themes = ['warm', 'justice'];
-    const currentTheme = () => themes.find(t => root.classList.contains(t)) || 'original';
-    const syncThemeBtns = () => themeBtns.forEach(b =>
-      b.setAttribute('aria-pressed', b.dataset.theme === currentTheme()));
-    themeBtns.forEach(b => b.addEventListener('click', () => {
-      const t = b.dataset.theme;
-      themes.forEach(x => root.classList.toggle(x, x === t));
-      loadThemeFonts(t);
-      const url = new URL(location.href);
-      t === 'original' ? url.searchParams.delete('theme') : url.searchParams.set('theme', t);
-      history.replaceState(null, '', url);
-      syncThemeBtns();
-      requestAnimationFrame(fitWordmark);
-      document.fonts.ready.then(() => setTimeout(fitWordmark, 50));
-    }));
-    syncThemeBtns();
-
     const services = [
       { area: 'Commercial Contracts', title: 'Contracts that protect the deal.',
         text: 'We draft, review and negotiate the agreements your business runs on, so every party knows where they stand and risk is kept in check.',
