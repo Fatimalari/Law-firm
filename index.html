@@ -92,10 +92,19 @@
       <div class="cards" id="cards"></div>
     </section>
 
-    <section class="why">
-      <p class="label reveal-on-scroll"><span></span>Why clients choose us</p>
-      <h2 class="reveal-on-scroll">Expert legal advice, without the jargon or the guesswork.</h2>
-      <div class="why-grid" id="why-grid"></div>
+    <section class="why why-v2">
+      <div class="why-left">
+        <p class="label reveal-on-scroll"><span></span>Why clients choose us</p>
+        <h2 class="reveal-on-scroll">Expert legal advice, without the jargon.</h2>
+        <p class="why-intro reveal-on-scroll">
+          Built around how businesses actually work, so you get clear answers, steady
+          progress and advice you can act on.
+        </p>
+        <figure class="why-photo reveal-on-scroll">
+          <img src="assets/why-consultation.jpg" alt="Two colleagues talking through documents at a meeting table" />
+        </figure>
+      </div>
+      <div class="why-list" id="why-grid"></div>
     </section>
 
     <section class="services team" id="team">
@@ -217,14 +226,20 @@
         </div>
       </article>`).join('');
 
+    const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
     const reasons = [
-      { title: 'Plain Language', text: 'We explain the issue, your options and the next step in words you can act on, not legal jargon.' },
-      { title: 'Business First', text: 'Our advice starts from your commercial goals, how your company actually runs and the risks that really matter.' },
-      { title: 'No Surprises', text: 'Before we begin, you know exactly what is included, how the work will run and what it will cost.' }
+      { title: 'Plain Language', text: 'We explain the issue, your options and the next step in words you can act on, not legal jargon.',
+        icon: icon('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/>') },
+      { title: 'Business First', text: 'Our advice starts from your commercial goals, how your company actually runs and the risks that really matter.',
+        icon: icon('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>') },
+      { title: 'No Surprises', text: 'Before we begin, you know exactly what is included, how the work will run and what it will cost.',
+        icon: icon('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="m9 11 2 2 4-4"/>') },
+      { title: 'Responsive Support', text: 'You get direct access to the lawyer handling your matter, with clear updates at every stage.',
+        icon: icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>') }
     ];
     document.getElementById('why-grid').innerHTML = reasons.map((r, i) => `
-      <article class="why-card ${i === 1 ? 'card-light' : ''} reveal-on-scroll">
-        <span class="num">${String(i + 1).padStart(2, '0')}</span>
+      <article class="why-item reveal-on-scroll" style="transition-delay:${i * 0.07}s">
+        <span class="why-icon">${r.icon}</span>
         <h3>${r.title}</h3>
         <p>${r.text}</p>
       </article>`).join('');

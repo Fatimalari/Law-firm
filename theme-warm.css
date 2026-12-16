@@ -79,24 +79,6 @@ html.warm .avatar { background: var(--flame); color: var(--abyss); }
   html.warm .card:nth-child(4) .btn-dark { background: var(--abyss); }
 }
 
-/* "Why us" band in Palladian, full width */
-html.warm .why:not(.process) {
-  background: var(--cream);
-  color: var(--abyss);
-  box-shadow: 0 0 0 100vmax var(--cream);
-  clip-path: inset(0 -100vmax);
-  padding-top: 120px;
-  padding-bottom: 120px;
-  margin-bottom: 120px;
-}
-html.warm .why:not(.process) .label span { background: var(--truffle); }
-html.warm .why:not(.process) .why-card { background: #fff8ec; border-color: rgba(27, 38, 50, 0.1); }
-html.warm .why:not(.process) .why-card p { color: #4a4f57; }
-html.warm .why:not(.process) .why-card .num { border-color: rgba(27, 38, 50, 0.3); }
-html.warm .why:not(.process) .why-card.card-light { background: var(--abyss); color: var(--cream); }
-html.warm .why:not(.process) .why-card.card-light p { color: var(--oat); }
-html.warm .why:not(.process) .why-card.card-light .num { border-color: var(--flame); color: var(--flame); }
-
 /* Process */
 html.warm .step { border-top-color: var(--flame); }
 html.warm .step .num { border-color: var(--flame); color: var(--flame); }
@@ -124,3 +106,11 @@ html.warm .footer-cols a:hover { color: var(--flame); }
 html.warm .wordmark span { color: var(--cream); }
 html.warm .footer-bottom { color: var(--oat); }
 
+
+/* Why us: two-column layout */
+html.warm .why-v2 .label span { background: var(--flame); }
+html.warm .why-v2 .why-intro { color: var(--oat); }
+html.warm .why-v2 .why-photo { background: var(--navy); }
+html.warm .why-v2 .why-item { background: var(--navy); border-color: rgba(238, 233, 223, 0.08); color: var(--cream); }
+html.warm .why-v2 .why-item p { color: var(--oat); }
+html.warm .why-v2 .why-icon { background: var(--flame); color: var(--abyss); }
