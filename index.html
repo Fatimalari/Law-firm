@@ -109,6 +109,33 @@
       <h2 class="reveal-on-scroll">Four simple steps from first call to final result.</h2>
       <ol class="steps" id="steps"></ol>
     </section>
+
+    <section class="services testimonials">
+      <div class="services-head">
+        <div>
+          <p class="label reveal-on-scroll"><span></span>What clients say</p>
+          <h2 class="reveal-on-scroll">Trust earned one clear answer at a time.</h2>
+        </div>
+        <p class="reveal-on-scroll">
+          A good legal partner makes hard decisions easier and gives structure to the
+          moments that matter most for your business.
+        </p>
+      </div>
+      <div class="quotes" id="quotes"></div>
+      <p class="sample-note">Sample quotes for layout only. Replace with real client feedback, shared with permission, before launch.</p>
+    </section>
+
+    <section class="services insights" id="insights">
+      <div class="services-head">
+        <h2 class="reveal-on-scroll">Insights for smarter business decisions.</h2>
+        <p class="reveal-on-scroll">
+          Practical guides on contracts, company governance, employment and managing
+          commercial risk.
+        </p>
+      </div>
+      <div class="posts" id="posts"></div>
+      <a href="#insights" class="btn btn-dark reveal-on-scroll posts-cta">View All Insights <span class="dot"></span></a>
+    </section>
   </main>
 
   <script>
@@ -160,6 +187,40 @@
         <h3>${st.title}</h3>
         <p>${st.text}</p>
       </li>`).join('');
+
+    const quotes = [
+      { text: 'They helped us see which contract terms really mattered, sort out what to tackle first and leave the meeting with a clear plan.',
+        name: 'Client Name', role: 'Role, Company', initials: 'CN' },
+      { text: 'Everything was organised from day one. We always knew what needed our attention, what came next and how the work was progressing.',
+        name: 'Client Name', role: 'Role, Company', initials: 'CN' }
+    ];
+    document.getElementById('quotes').innerHTML = quotes.map((q, i) => `
+      <figure class="quote ${i === 1 ? 'card-light' : ''} reveal-on-scroll">
+        <blockquote>&ldquo;${q.text}&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar">${q.initials}</span>
+          <span><strong>${q.name}</strong><small>${q.role}</small></span>
+        </figcaption>
+      </figure>`).join('');
+
+    const posts = [
+      { tag: 'Contracts', time: '5 min read', img: 'insight-contracts.jpg', alt: 'A person signing a contract at a desk',
+        title: 'Five contract clauses every growing business should check',
+        text: 'The terms that decide who is responsible, how a deal can end, where liability sits and how much room you have to adapt.' },
+      { tag: 'Corporate', time: '7 min read', img: 'insight-corporate.jpg', alt: 'Two business people shaking hands',
+        title: 'Corporate governance: a practical starting point',
+        text: 'The records, processes and decision-making habits that keep a company organised as it grows.' },
+      { tag: 'Employment', time: '6 min read', img: 'insight-employment.jpg', alt: 'Two colleagues celebrating at a desk',
+        title: 'What every employment agreement should cover',
+        text: 'Why it pays to set out duties, pay, confidentiality and notice terms clearly from the start.' }
+    ];
+    document.getElementById('posts').innerHTML = posts.map(p => `
+      <a href="#insights" class="post reveal-on-scroll">
+        <div class="post-img"><img src="assets/${p.img}" alt="${p.alt}" /></div>
+        <div class="post-meta"><span>${p.tag}</span><span>${p.time}</span></div>
+        <h3>${p.title}</h3>
+        <p>${p.text}</p>
+      </a>`).join('');
 
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
