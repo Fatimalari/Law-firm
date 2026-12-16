@@ -136,7 +136,54 @@
       <div class="posts" id="posts"></div>
       <a href="#insights" class="btn btn-dark reveal-on-scroll posts-cta">View All Insights <span class="dot"></span></a>
     </section>
+
+    <section class="cta" id="contact">
+      <p class="label reveal-on-scroll"><span></span>Get in touch</p>
+      <h2 class="reveal-on-scroll">Facing a legal decision? Let&rsquo;s talk it through.</h2>
+      <p class="cta-copy reveal-on-scroll">
+        Tell us what you&rsquo;re dealing with. We&rsquo;ll listen, talk through the sensible
+        next steps and explain how we can help.
+      </p>
+      <div class="cta-actions reveal-on-scroll">
+        <a href="#contact" class="btn btn-light">Book a Consultation <span class="dot"></span></a>
+        <a href="#services" class="btn btn-dark">Explore Our Services <span class="dot"></span></a>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="footer-cols">
+      <div>
+        <h4>Explore</h4>
+        <a href="#">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#offices">Offices</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="#insights">Insights</a><a href="#">FAQs</a><a href="#">Fees</a><a href="#">Careers</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:hello@ardentlaw.example">hello@ardentlaw.example</a>
+        <a href="tel:+10000000000">+1 (000) 000-0000</a>
+        <address>Street address<br />City, State ZIP</address>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#">Terms of Use</a><a href="#">Privacy Policy</a>
+      </div>
+    </div>
+
+    <ul class="footer-areas">
+      <li>Commercial Law</li><li>Corporate Advisory</li><li>Employment</li><li>Dispute Resolution</li>
+    </ul>
+
+    <div class="wordmark" aria-hidden="true"><span id="wordmark">ARDENT LAW</span></div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Ardent Law. All rights reserved.</span>
+      <span>The content on this website is general information only and is not legal advice.</span>
+    </div>
+  </footer>
 
   <script>
     const services = [
@@ -221,6 +268,16 @@
         <h3>${p.title}</h3>
         <p>${p.text}</p>
       </a>`).join('');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const wm = document.getElementById('wordmark');
+    const fitWordmark = () => {
+      wm.style.fontSize = '100px';
+      const w = wm.parentElement.clientWidth;
+      wm.style.fontSize = (100 * w / wm.scrollWidth) + 'px';
+    };
+    document.fonts.ready.then(fitWordmark);
+    addEventListener('resize', fitWordmark);
 
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
