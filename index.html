@@ -10,6 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="theme-warm.css" />
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'warm') document.documentElement.classList.add('warm');
+  </script>
 </head>
 <body>
   <header class="nav">
@@ -200,7 +204,26 @@
     </div>
   </footer>
 
+  <div class="theme-switch" role="group" aria-label="Colour preview">
+    <button type="button" data-theme="original">Original</button>
+    <button type="button" data-theme="warm">Warm palette</button>
+  </div>
+
   <script>
+    const root = document.documentElement;
+    const themeBtns = document.querySelectorAll('.theme-switch button');
+    const syncThemeBtns = () => themeBtns.forEach(b =>
+      b.setAttribute('aria-pressed', (b.dataset.theme === 'warm') === root.classList.contains('warm')));
+    themeBtns.forEach(b => b.addEventListener('click', () => {
+      const warm = b.dataset.theme === 'warm';
+      root.classList.toggle('warm', warm);
+      const url = new URL(location.href);
+      warm ? url.searchParams.set('theme', 'warm') : url.searchParams.delete('theme');
+      history.replaceState(null, '', url);
+      syncThemeBtns();
+    }));
+    syncThemeBtns();
+
     const services = [
       { area: 'Commercial Contracts', title: 'Contracts that protect the deal.',
         text: 'We draft, review and negotiate the agreements your business runs on, so every party knows where they stand and risk is kept in check.',
