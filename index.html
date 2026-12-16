@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ardent Law — Business Legal Counsel</title>
+  <meta name="description" content="Clear, practical legal counsel for growing businesses: commercial law, corporate advisory, employment and dispute resolution." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a href="#" class="logo">ARDENT LAW</a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About Us</a>
+      <a href="#insights">Insights</a>
+      <a href="#offices">Offices</a>
+      <a href="#contact" class="btn btn-light nav-mobile-cta">Book a Consultation <span class="dot"></span></a>
+    </nav>
+
+    <a href="#contact" class="btn btn-light nav-cta">Book a Consultation <span class="dot"></span></a>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-title reveal">
+        Trusted counsel<br />
+        for companies<br />
+        built to last.
+      </h1>
+
+      <div class="hero-bottom">
+        <div class="hero-copy reveal" style="--d: .15s">
+          <p>
+            We guide founders and leadership teams through the legal decisions that shape
+            their business — with straight answers, precise contracts and a plan you can act on.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-light">Book a Consultation <span class="dot"></span></a>
+            <a href="#services" class="btn btn-dark">Explore Our Services <span class="dot"></span></a>
+          </div>
+        </div>
+
+        <ul class="tags reveal" style="--d: .3s" aria-label="Practice areas">
+          <li>Commercial Law</li>
+          <li>Corporate Advisory</li>
+          <li>Employment</li>
+          <li>Dispute Resolution</li>
+        </ul>
+      </div>
+
+      <figure class="hero-media reveal" style="--d: .45s">
+        <img src="assets/hero-justice.jpg" alt="Bronze statue of Lady Justice holding the scales" />
+      </figure>
+    </section>
+  </main>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const header = document.querySelector('.nav');
+    toggle.addEventListener('click', () => {
+      const open = header.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    document.querySelectorAll('.nav-links a').forEach(a =>
+      a.addEventListener('click', () => {
+        header.classList.remove('open');
+        toggle.setAttribute('aria-expanded', false);
+        document.body.style.overflow = '';
+      })
+    );
+  </script>
+</body>
+</html>
