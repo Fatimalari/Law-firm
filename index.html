@@ -103,6 +103,12 @@
       <h2 class="reveal-on-scroll">Expert legal advice, without the jargon or the guesswork.</h2>
       <div class="why-grid" id="why-grid"></div>
     </section>
+
+    <section class="why process">
+      <p class="label reveal-on-scroll"><span></span>Our process</p>
+      <h2 class="reveal-on-scroll">Four simple steps from first call to final result.</h2>
+      <ol class="steps" id="steps"></ol>
+    </section>
   </main>
 
   <script>
@@ -141,6 +147,19 @@
         <h3>${r.title}</h3>
         <p>${r.text}</p>
       </article>`).join('');
+
+    const steps = [
+      { title: 'Listen', text: 'We get to know your business, the legal question in front of you and the result you are aiming for.' },
+      { title: 'Plan', text: 'We agree what the work covers, which points come first, and the timeline and fees you can expect.' },
+      { title: 'Act', text: 'We draft and review documents, weigh up your options, keep you updated and handle the agreed work.' },
+      { title: 'Deliver', text: 'We walk you through the result, hand over the final documents and set out any practical next steps.' }
+    ];
+    document.getElementById('steps').innerHTML = steps.map((st, i) => `
+      <li class="step reveal-on-scroll" style="transition-delay:${i * 0.08}s">
+        <span class="num">${String(i + 1).padStart(2, '0')}</span>
+        <h3>${st.title}</h3>
+        <p>${st.text}</p>
+      </li>`).join('');
 
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
