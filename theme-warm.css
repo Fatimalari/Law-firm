@@ -42,9 +42,6 @@ html.warm .cta-copy { color: var(--oat); }
 html.warm .tags li { border-color: rgba(255, 177, 98, 0.45); }
 html.warm .tags li:hover { background: var(--flame); color: var(--abyss); }
 html.warm .hero-media { background: var(--navy); }
-html.warm .hero-media img,
-html.warm .post-img img,
-html.warm .person-img img { filter: grayscale(1) sepia(0.28) contrast(1.05); }
 html.warm .media-pill { background: rgba(27, 38, 50, 0.6); }
 html.warm .pill-dot { background: linear-gradient(145deg, var(--flame), var(--truffle)); }
 
