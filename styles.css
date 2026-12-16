@@ -699,3 +699,42 @@ img { display: block; max-width: 100%; }
   .footer-cols > div:nth-child(3) { grid-column: 1 / -1; order: 3; }
   .footer-cols > div:nth-child(4) { order: 2; }
 }
+
+/* ---------- Team ---------- */
+.team .label { margin-bottom: 24px; }
+.people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.person-img { border-radius: 20px; overflow: hidden; aspect-ratio: 33 / 40; background: #1a1a1a; }
+.person-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08);
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.person:hover .person-img img { transform: scale(1.04); }
+.person-info { padding: 22px 16px 0; }
+.person-info span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.person-info h3 {
+  margin: 8px 0 10px;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.person-info p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+@media (max-width: 960px) {
+  .people { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+}
+@media (max-width: 480px) {
+  .people { gap: 12px; row-gap: 32px; }
+  .person-info { padding: 16px 4px 0; }
+  .person-info p { font-size: 14px; }
+}
+.team .sample-note { margin-top: 32px; }

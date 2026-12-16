@@ -104,6 +104,21 @@
       <div class="why-grid" id="why-grid"></div>
     </section>
 
+    <section class="services team" id="team">
+      <div class="services-head">
+        <div>
+          <p class="label reveal-on-scroll"><span></span>Our team</p>
+          <h2 class="reveal-on-scroll">The people behind the advice.</h2>
+        </div>
+        <p class="reveal-on-scroll">
+          Good legal work starts with people who listen carefully, think clearly and
+          understand what matters to your business.
+        </p>
+      </div>
+      <div class="people" id="people"></div>
+      <p class="sample-note">Sample photos and names for layout only. Replace with your real team before launch.</p>
+    </section>
+
     <section class="why process">
       <p class="label reveal-on-scroll"><span></span>Our process</p>
       <h2 class="reveal-on-scroll">Four simple steps from first call to final result.</h2>
@@ -220,6 +235,22 @@
         <span class="num">${String(i + 1).padStart(2, '0')}</span>
         <h3>${r.title}</h3>
         <p>${r.text}</p>
+      </article>`).join('');
+
+    const team = [
+      { role: 'Managing Partner', text: 'Leads client relationships and sets the direction for every engagement.' },
+      { role: 'Corporate Counsel', text: 'Handles company formation, governance, transactions and business structuring.' },
+      { role: 'Commercial Counsel', text: 'Drafts and negotiates contracts, with a practical eye on commercial risk.' },
+      { role: 'Employment Counsel', text: 'Advises on employment contracts, workplace policies and staff matters.' }
+    ];
+    document.getElementById('people').innerHTML = team.map((m, i) => `
+      <article class="person reveal-on-scroll" style="transition-delay:${i * 0.08}s">
+        <div class="person-img"><img src="assets/team-${i + 1}.jpg" alt="Portrait of the ${m.role.toLowerCase()}" /></div>
+        <div class="person-info">
+          <span>${m.role}</span>
+          <h3>Full Name</h3>
+          <p>${m.text}</p>
+        </div>
       </article>`).join('');
 
     const steps = [
