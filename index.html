@@ -11,8 +11,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="theme-warm.css" />
+  <link rel="stylesheet" href="theme-justice.css" />
   <script>
-    if (new URLSearchParams(location.search).get('theme') === 'warm') document.documentElement.classList.add('warm');
+    window.loadThemeFonts = t => {
+      if (t !== 'justice' || document.getElementById('justice-fonts')) return;
+      const l = document.createElement('link');
+      l.id = 'justice-fonts';
+      l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Pridi:wght@500&family=Fira+Sans:wght@400;500;600&display=swap';
+      document.head.appendChild(l);
+    };
+    {
+      const t = new URLSearchParams(location.search).get('theme');
+      if (t === 'warm' || t === 'justice') { document.documentElement.classList.add(t); loadThemeFonts(t); }
+    }
   </script>
 </head>
 <body>
@@ -206,21 +218,27 @@
 
   <div class="theme-switch" role="group" aria-label="Colour preview">
     <button type="button" data-theme="original">Original</button>
-    <button type="button" data-theme="warm">Warm palette</button>
+    <button type="button" data-theme="warm">Warm</button>
+    <button type="button" data-theme="justice">Justice</button>
   </div>
 
   <script>
     const root = document.documentElement;
     const themeBtns = document.querySelectorAll('.theme-switch button');
+    const themes = ['warm', 'justice'];
+    const currentTheme = () => themes.find(t => root.classList.contains(t)) || 'original';
     const syncThemeBtns = () => themeBtns.forEach(b =>
-      b.setAttribute('aria-pressed', (b.dataset.theme === 'warm') === root.classList.contains('warm')));
+      b.setAttribute('aria-pressed', b.dataset.theme === currentTheme()));
     themeBtns.forEach(b => b.addEventListener('click', () => {
-      const warm = b.dataset.theme === 'warm';
-      root.classList.toggle('warm', warm);
+      const t = b.dataset.theme;
+      themes.forEach(x => root.classList.toggle(x, x === t));
+      loadThemeFonts(t);
       const url = new URL(location.href);
-      warm ? url.searchParams.set('theme', 'warm') : url.searchParams.delete('theme');
+      t === 'original' ? url.searchParams.delete('theme') : url.searchParams.set('theme', t);
       history.replaceState(null, '', url);
       syncThemeBtns();
+      requestAnimationFrame(fitWordmark);
+      document.fonts.ready.then(() => setTimeout(fitWordmark, 50));
     }));
     syncThemeBtns();
 
@@ -331,6 +349,8 @@
       wm.style.fontSize = (100 * w / wm.scrollWidth) + 'px';
     };
     document.fonts.ready.then(fitWordmark);
+    document.fonts.addEventListener('loadingdone', fitWordmark);
+    addEventListener('load', fitWordmark);
     addEventListener('resize', fitWordmark);
 
     const io = new IntersectionObserver(entries => entries.forEach(e => {
