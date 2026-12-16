@@ -117,7 +117,6 @@
         </p>
       </div>
       <div class="people" id="people"></div>
-      <p class="sample-note">Sample photos and names for layout only. Replace with your real team before launch.</p>
     </section>
 
     <section class="why process">
@@ -238,17 +237,17 @@
       </article>`).join('');
 
     const team = [
-      { role: 'Managing Partner', text: 'Leads client relationships and sets the direction for every engagement.' },
-      { role: 'Corporate Counsel', text: 'Handles company formation, governance, transactions and business structuring.' },
-      { role: 'Commercial Counsel', text: 'Drafts and negotiates contracts, with a practical eye on commercial risk.' },
-      { role: 'Employment Counsel', text: 'Advises on employment contracts, workplace policies and staff matters.' }
+      { name: 'Claire Ashford', role: 'Managing Partner', text: 'Leads client relationships and sets the direction for every engagement.' },
+      { name: 'Thomas Whitfield', role: 'Corporate Counsel', text: 'Handles company formation, governance, transactions and business structuring.' },
+      { name: 'Elena Marquez', role: 'Commercial Counsel', text: 'Drafts and negotiates contracts, with a practical eye on commercial risk.' },
+      { name: 'James Holloway', role: 'Employment Counsel', text: 'Advises on employment contracts, workplace policies and staff matters.' }
     ];
     document.getElementById('people').innerHTML = team.map((m, i) => `
       <article class="person reveal-on-scroll" style="transition-delay:${i * 0.08}s">
-        <div class="person-img"><img src="assets/team-${i + 1}.jpg" alt="Portrait of the ${m.role.toLowerCase()}" /></div>
+        <div class="person-img"><img src="assets/team-${i + 1}.jpg" alt="Portrait of ${m.name}, ${m.role}" /></div>
         <div class="person-info">
           <span>${m.role}</span>
-          <h3>Full Name</h3>
+          <h3>${m.name}</h3>
           <p>${m.text}</p>
         </div>
       </article>`).join('');
