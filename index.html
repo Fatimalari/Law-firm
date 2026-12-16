@@ -61,11 +61,39 @@
 
       <figure class="hero-media reveal" style="--d: .45s">
         <img src="assets/hero-justice.jpg" alt="Bronze statue of Lady Justice holding the scales" />
+        <figcaption class="media-pill">
+          <span class="pill-dot"></span>
+          Commercial Law · Corporate Advisory · Employment · Dispute Resolution
+        </figcaption>
       </figure>
+    </section>
+
+    <section class="approach" id="about">
+      <p class="label reveal-on-scroll"><span></span>Our approach</p>
+      <div class="approach-body">
+        <h2 class="reveal-on-scroll">Sound decisions start with sound legal advice.</h2>
+        <div class="approach-cols">
+          <p class="reveal-on-scroll">
+            The law should work for your business, not slow it down. We give practical advice
+            built around your commercial goals, so you always know your options and can move
+            ahead with confidence.
+          </p>
+          <p class="reveal-on-scroll">
+            Whether it's a routine contract or a major transaction, we bring the same care:
+            thorough preparation, plain language and results that fit the way your company works.
+          </p>
+        </div>
+        <a href="#about" class="btn btn-dark reveal-on-scroll">Discover Our Firm <span class="dot"></span></a>
+      </div>
     </section>
   </main>
 
   <script>
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => io.observe(el));
+
     const toggle = document.querySelector('.menu-toggle');
     const header = document.querySelector('.nav');
     toggle.addEventListener('click', () => {
